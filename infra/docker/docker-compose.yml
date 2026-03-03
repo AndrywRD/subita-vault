@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: subita-vault-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: subita_vault
+      POSTGRES_USER: local
+      POSTGRES_PASSWORD: local
+    ports:
+      - "5432:5432"
+    volumes:
+      - subita_vault_pgdata:/var/lib/postgresql/data
+
+volumes:
+  subita_vault_pgdata:
